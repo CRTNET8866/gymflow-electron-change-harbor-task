@@ -1,0 +1,518 @@
+== node --test ==
+TAP version 13
+# Subtest: test\\helpers\\electron-mock.js
+ok 1 - test\\helpers\\electron-mock.js
+  ---
+  duration_ms: 120.5001
+  type: 'test'
+  ...
+# Subtest: the app registers the four IPC channels the renderer uses
+ok 2 - the app registers the four IPC channels the renderer uses
+  ---
+  duration_ms: 5.2121
+  type: 'test'
+  ...
+# Subtest: gymflow:list returns the seven seeded records and the empty filter
+ok 3 - gymflow:list returns the seven seeded records and the empty filter
+  ---
+  duration_ms: 2.1358
+  type: 'test'
+  ...
+# Subtest: gymflow:add returns the new record with the next id
+ok 4 - gymflow:add returns the new record with the next id
+  ---
+  duration_ms: 0.7477
+  type: 'test'
+  ...
+# Subtest: gymflow:filter stores the tag and returns the filter
+ok 5 - gymflow:filter stores the tag and returns the filter
+  ---
+  duration_ms: 0.3588
+  type: 'test'
+  ...
+# Subtest: gymflow:undo returns the removed record
+ok 6 - gymflow:undo returns the removed record
+  ---
+  duration_ms: 0.3786
+  type: 'test'
+  ...
+# Subtest: the bridge maps every method to its IPC channel
+ok 7 - the bridge maps every method to its IPC channel
+  ---
+  duration_ms: 6.671
+  type: 'test'
+  ...
+# Subtest: the preload exposes one window.gymflow object with four methods
+ok 8 - the preload exposes one window.gymflow object with four methods
+  ---
+  duration_ms: 0.4662
+  type: 'test'
+  ...
+# Subtest: refresh paints one row per seeded record
+ok 9 - refresh paints one row per seeded record
+  ---
+  duration_ms: 0.7095
+  type: 'test'
+  ...
+# Subtest: an empty repository paints the empty state
+ok 10 - an empty repository paints the empty state
+  ---
+  duration_ms: 0.2642
+  type: 'test'
+  ...
+# Subtest: setFilter reports the tag the main process stored
+ok 11 - setFilter reports the tag the main process stored
+  ---
+  duration_ms: 1.2082
+  type: 'test'
+  ...
+# Subtest: the seed holds seven valid dated records in ascending order
+ok 12 - the seed holds seven valid dated records in ascending order
+  ---
+  duration_ms: 2.8001
+  type: 'test'
+  ...
+# Subtest: add assigns the next free id and trims its text fields
+ok 13 - add assigns the next free id and trims its text fields
+  ---
+  duration_ms: 3.5924
+  type: 'test'
+  ...
+# Subtest: add refuses a missing class name, an invalid date and a missing tag
+ok 14 - add refuses a missing class name, an invalid date and a missing tag
+  ---
+  duration_ms: 0.5913
+  type: 'test'
+  ...
+# Subtest: all returns a copy and lastAdded is the record added most recently
+ok 15 - all returns a copy and lastAdded is the record added most recently
+  ---
+  duration_ms: 0.2794
+  type: 'test'
+  ...
+# Subtest: countByTag counts the seed per tag and is empty for no records
+ok 16 - countByTag counts the seed per tag and is empty for no records
+  ---
+  duration_ms: 4.1495
+  type: 'test'
+  ...
+# Subtest: groupByMonth puts the newest month first and omits empty months
+not ok 17 - groupByMonth puts the newest month first and omits empty months
+  ---
+  duration_ms: 2.1354
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module '../utils/month-group.js'
+    Require stack:
+    - C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1365:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1021:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1026:22)
+    Function._load (node:internal/modules/cjs/loader:1175:37)
+    TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    Module.require (node:internal/modules/cjs/loader:1445:12)
+    require (node:internal/modules/helpers:135:16)
+    monthApi (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:11:10)
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:28:18)
+  ...
+# Subtest: groupByMonth orders the records of a month newest date first
+not ok 18 - groupByMonth orders the records of a month newest date first
+  ---
+  duration_ms: 0.6597
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module '../utils/month-group.js'
+    Require stack:
+    - C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1365:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1021:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1026:22)
+    Function._load (node:internal/modules/cjs/loader:1175:37)
+    TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    Module.require (node:internal/modules/cjs/loader:1445:12)
+    require (node:internal/modules/helpers:135:16)
+    monthApi (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:11:10)
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:34:18)
+  ...
+# Subtest: groupByMonth orders months across a year boundary
+not ok 19 - groupByMonth orders months across a year boundary
+  ---
+  duration_ms: 0.7039
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module '../utils/month-group.js'
+    Require stack:
+    - C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1365:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1021:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1026:22)
+    Function._load (node:internal/modules/cjs/loader:1175:37)
+    TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    Module.require (node:internal/modules/cjs/loader:1445:12)
+    require (node:internal/modules/helpers:135:16)
+    monthApi (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:11:10)
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:51:20)
+  ...
+# Subtest: groupByMonth keeps the given order for records with the same date
+not ok 20 - groupByMonth keeps the given order for records with the same date
+  ---
+  duration_ms: 0.7023
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:54:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module '../utils/month-group.js'
+    Require stack:
+    - C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1365:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1021:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1026:22)
+    Function._load (node:internal/modules/cjs/loader:1175:37)
+    TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    Module.require (node:internal/modules/cjs/loader:1445:12)
+    require (node:internal/modules/helpers:135:16)
+    monthApi (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:11:10)
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:61:17)
+  ...
+# Subtest: groupByMonth keeps every record exactly once and does not change the input
+not ok 21 - groupByMonth keeps every record exactly once and does not change the input
+  ---
+  duration_ms: 0.6175
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:65:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module '../utils/month-group.js'
+    Require stack:
+    - C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1365:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1021:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1026:22)
+    Function._load (node:internal/modules/cjs/loader:1175:37)
+    TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    Module.require (node:internal/modules/cjs/loader:1445:12)
+    require (node:internal/modules/helpers:135:16)
+    monthApi (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:11:10)
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:67:18)
+  ...
+# Subtest: groupByMonth returns no groups for no records
+not ok 22 - groupByMonth returns no groups for no records
+  ---
+  duration_ms: 0.573
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:74:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module '../utils/month-group.js'
+    Require stack:
+    - C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1365:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1021:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1026:22)
+    Function._load (node:internal/modules/cjs/loader:1175:37)
+    TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    Module.require (node:internal/modules/cjs/loader:1445:12)
+    require (node:internal/modules/helpers:135:16)
+    monthApi (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:11:10)
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:75:20)
+  ...
+# Subtest: MonthGroup.items is frozen and count reports its length
+not ok 23 - MonthGroup.items is frozen and count reports its length
+  ---
+  duration_ms: 0.8856
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:78:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module '../utils/month-group.js'
+    Require stack:
+    - C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1365:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1021:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1026:22)
+    Function._load (node:internal/modules/cjs/loader:1175:37)
+    TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    Module.require (node:internal/modules/cjs/loader:1445:12)
+    require (node:internal/modules/helpers:135:16)
+    monthApi (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:11:10)
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:79:17)
+  ...
+# Subtest: groupByMonth ignores the time of day and uses the calendar day
+not ok 24 - groupByMonth ignores the time of day and uses the calendar day
+  ---
+  duration_ms: 1.0122
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:86:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module '../utils/month-group.js'
+    Require stack:
+    - C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1365:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1021:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1026:22)
+    Function._load (node:internal/modules/cjs/loader:1175:37)
+    TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    Module.require (node:internal/modules/cjs/loader:1445:12)
+    require (node:internal/modules/helpers:135:16)
+    monthApi (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:11:10)
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:92:18)
+  ...
+# Subtest: groupByMonth throws RangeError on an invalid date
+not ok 25 - groupByMonth throws RangeError on an invalid date
+  ---
+  duration_ms: 1.9469
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:98:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The error is expected to be an instance of "RangeError". Received "Error"
+    
+    Error message:
+    
+    Cannot find module '../utils/month-group.js'
+    Require stack:
+    - C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:99:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a MonthGroup can be built directly with a label and items
+not ok 26 - a MonthGroup can be built directly with a label and items
+  ---
+  duration_ms: 1.1277
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:103:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module '../utils/month-group.js'
+    Require stack:
+    - C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1365:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1021:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1026:22)
+    Function._load (node:internal/modules/cjs/loader:1175:37)
+    TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    Module.require (node:internal/modules/cjs/loader:1445:12)
+    require (node:internal/modules/helpers:135:16)
+    monthApi (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:11:10)
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:105:22)
+  ...
+# Subtest: AppStore.count reports the whole store, not the filtered list
+not ok 27 - AppStore.count reports the whole store, not the filtered list
+  ---
+  duration_ms: 0.4465
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:114:1'
+  failureType: 'testCodeFailure'
+  error: 'store.count is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:116:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: AppStore.count follows add and undo
+not ok 28 - AppStore.count follows add and undo
+  ---
+  duration_ms: 2.332
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:122:1'
+  failureType: 'testCodeFailure'
+  error: 'store.count is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:125:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: gymflow:list and gymflow:filter return groups, showing and total
+not ok 29 - gymflow:list and gymflow:filter return groups, showing and total
+  ---
+  duration_ms: 0.9261
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:132:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'map')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:135:32)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: gymflow:list after add reports the new showing and total
+not ok 30 - gymflow:list after add reports the new showing and total
+  ---
+  duration_ms: 2.125
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:146:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== 8
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 8
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:150:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the four IPC channels are still the only ones registered
+ok 31 - the four IPC channels are still the only ones registered
+  ---
+  duration_ms: 1.9548
+  type: 'test'
+  ...
+# Subtest: view() carries showing, storeTotal and the monthly groups
+not ok 32 - view() carries showing, storeTotal and the monthly groups
+  ---
+  duration_ms: 0.7322
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:166:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== 7
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 7
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:170:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the filter narrows showing but not storeTotal, and the groups follow
+not ok 33 - the filter narrows showing but not storeTotal, and the groups follow
+  ---
+  duration_ms: 0.6036
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:177:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== 7
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 7
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:182:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: view() works over a bridge that returns only records and filterTag
+not ok 34 - view() works over a bridge that returns only records and filterTag
+  ---
+  duration_ms: 0.472
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:188:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'Showing 1 of 1'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Showing 1 of 1'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:196:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the renderer groups follow an add and an undo
+not ok 35 - the renderer groups follow an add and an undo
+  ---
+  duration_ms: 0.577
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\ec_sim_base\\app\\test\\verify_change.test.js:200:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'Showing 8 of 8'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Showing 8 of 8'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\ec_sim_base\app\test\verify_change.test.js:204:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 17
+# fail 18
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 289.0058
+test_rc=1 fails=18 baseline_ok=1

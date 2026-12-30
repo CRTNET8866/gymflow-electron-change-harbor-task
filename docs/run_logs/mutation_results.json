@@ -1,0 +1,107 @@
+[
+ {
+  "name": "reference change",
+  "expect": "pass",
+  "as_expected": true,
+  "rc": 0,
+  "fails": 0
+ },
+ {
+  "name": "initial workspace, change absent",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 18
+ },
+ {
+  "name": "baseline test deleted (SHA guard)",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 0,
+  "fails": 0
+ },
+ {
+  "name": "months in ascending order (oldest first)",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 6
+ },
+ {
+  "name": "records inside a month sorted oldest date first",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 2
+ },
+ {
+  "name": "same-date ties reversed instead of input order",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 1
+ },
+ {
+  "name": "items not frozen",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 1
+ },
+ {
+  "name": "groupByMonth drops the last record of each month",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 6
+ },
+ {
+  "name": "store.count returns the filtered list length",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 3
+ },
+ {
+  "name": "ipc snapshot total is the filtered count",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 2
+ },
+ {
+  "name": "renderer groups keep the IPC order (insertion) instead of newest first",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 2
+ },
+ {
+  "name": "renderer keeps insertion order inside a month",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 1
+ },
+ {
+  "name": "showing text without the Y total",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 4
+ },
+ {
+  "name": "view() drops the groups key",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 4
+ },
+ {
+  "name": "groupByMonth throws a plain Error instead of RangeError",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 1
+ }
+]

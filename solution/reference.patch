@@ -1,0 +1,235 @@
+diff --git a/renderer/app.js b/renderer/app.js
+index 961b99e..3bfff5f 100644
+--- a/renderer/app.js
++++ b/renderer/app.js
+@@ -5,20 +5,68 @@
+  * process through the bridge object created in preload.js (window.gymflow).
+  *
+  * view() returns a plain object so the rendering can be checked without a DOM:
+- *   { filterTag, rows: [{ id, title, date, tag }], total, empty }
++ *   {
++ *     filterTag,
++ *     rows: [{ id, title, date, tag }],
++ *     groups: [{ label, count, items: [{ id, title, date, tag }] }],
++ *     total,        // rows after the filter
++ *     storeTotal,   // the whole store, before the filter
++ *     showing,      // 'Showing X of Y'
++ *     empty, error,
++ *   }
+  */
+ function createAppModel(bridge) {
++  function toRow(record) {
++    return {
++      id: record.id,
++      title: record.className,
++      date: record.date,
++      tag: record.tag,
++    };
++  }
++
++  function groupsOf(records) {
++    const byLabel = new Map();
++    for (const record of records) {
++      const label = record.date.slice(0, 7);
++      if (!byLabel.has(label)) {
++        byLabel.set(label, []);
++      }
++      byLabel.get(label).push(record);
++    }
++    return Array.from(byLabel.keys())
++      .sort()
++      .reverse()
++      .map((label) => {
++        const items = byLabel
++          .get(label)
++          .slice()
++          .sort((left, right) => {
++            if (left.date !== right.date) {
++              return left.date < right.date ? 1 : -1;
++            }
++            return records.indexOf(left) - records.indexOf(right);
++          });
++        return { label, count: items.length, items: items.map(toRow) };
++      });
++  }
++
+   const model = {
+     records: [],
++    storeTotal: 0,
+     filterTag: '',
+     error: null,
+ 
++    apply(list) {
++      model.records = list.records.slice();
++      model.filterTag = list.filterTag || '';
++      model.storeTotal = typeof list.total === 'number' ? list.total : model.records.length;
++      model.error = null;
++    },
++
+     async refresh() {
+       try {
+-        const list = await bridge.list();
+-        model.records = list.records.slice();
+-        model.filterTag = list.filterTag || '';
+-        model.error = null;
++        model.apply(await bridge.list());
+       } catch (error) {
+         model.error = String(error && error.message ? error.message : error);
+       }
+@@ -36,23 +84,19 @@ function createAppModel(bridge) {
+     },
+ 
+     async setFilter(tag) {
+-      const result = await bridge.filter(tag);
+-      model.records = result.records.slice();
+-      model.filterTag = result.filterTag || '';
++      model.apply(await bridge.filter(tag));
+       return model.view();
+     },
+ 
+     view() {
+-      const rows = model.records.map((record) => ({
+-        id: record.id,
+-        title: record.className,
+-        date: record.date,
+-        tag: record.tag,
+-      }));
++      const rows = model.records.map(toRow);
+       return {
+         filterTag: model.filterTag,
+         total: rows.length,
++        storeTotal: model.storeTotal,
++        showing: `Showing ${rows.length} of ${model.storeTotal}`,
+         rows,
++        groups: groupsOf(model.records),
+         empty: rows.length === 0,
+         error: model.error,
+       };
+diff --git a/utils/ipc.js b/utils/ipc.js
+index 1c92813..907995e 100644
+--- a/utils/ipc.js
++++ b/utils/ipc.js
+@@ -1,24 +1,35 @@
+ 'use strict';
+ 
+ const { AppStore } = require('./store.js');
++const { groupByMonth } = require('./month-group.js');
+ 
+ /**
+  * Registers the IPC handlers the renderer talks to.
+  *
+  * Channels (all on the main process):
+- *   gymflow:list    -> { records, filterTag }
++ *   gymflow:list    -> { records, filterTag, groups, showing, total }
+  *   gymflow:add     -> record
+  *   gymflow:undo    -> { removed }
+- *   gymflow:filter  -> { records, filterTag }
++ *   gymflow:filter  -> { records, filterTag, groups, showing, total }
+  *
+  * The handlers only ever return plain JSON objects so they cross the bridge
+  * unchanged, and gymflow:list always reads the store so a write is visible to
+- * the next call.
++ * the next call. `groups` is the monthly grouping of the returned records,
++ * `showing` their number and `total` the size of the whole store.
+  */
+ function createApp({ ipcMain, store = new AppStore() }) {
+-  ipcMain.handle('gymflow:list', () => {
+-    return { records: store.list(), filterTag: store.filterTag };
+-  });
++  function snapshot() {
++    const records = store.list();
++    return {
++      records,
++      filterTag: store.filterTag,
++      groups: groupByMonth(records),
++      showing: records.length,
++      total: store.count(),
++    };
++  }
++
++  ipcMain.handle('gymflow:list', () => snapshot());
+ 
+   ipcMain.handle('gymflow:add', (_event, record) => {
+     return store.add(record);
+@@ -30,7 +41,7 @@ function createApp({ ipcMain, store = new AppStore() }) {
+ 
+   ipcMain.handle('gymflow:filter', (_event, tag) => {
+     store.setFilterTag(tag);
+-    return { records: store.list(), filterTag: store.filterTag };
++    return snapshot();
+   });
+ 
+   return { store, channels: ['gymflow:list', 'gymflow:add', 'gymflow:undo', 'gymflow:filter'] };
+diff --git a/utils/month-group.js b/utils/month-group.js
+new file mode 100644
+index 0000000..78947a7
+--- /dev/null
++++ b/utils/month-group.js
+@@ -0,0 +1,51 @@
++'use strict';
++
++const { isValidIsoDate } = require('./check-in.js');
++
++/** One calendar month of records. `items` is frozen. */
++class MonthGroup {
++  constructor(label, items) {
++    this.label = label;
++    this.items = Object.freeze(items.slice());
++  }
++
++  get count() {
++    return this.items.length;
++  }
++}
++
++/**
++ * Groups [records] by calendar month ('yyyy-MM' from the record's date).
++ *
++ * - months come newest first ('2027-01' before '2026-12');
++ * - months without records are omitted;
++ * - inside a month the records are ordered newest date first;
++ * - records that share the same date keep the order in which they were given;
++ * - the input array is not changed and every record appears exactly once;
++ * - an invalid date throws RangeError.
++ */
++function groupByMonth(records) {
++  const buckets = new Map();
++  records.forEach((record, index) => {
++    if (!isValidIsoDate(record.date)) {
++      throw new RangeError(`invalid date "${record.date}"`);
++    }
++    const label = record.date.slice(0, 7);
++    if (!buckets.has(label)) {
++      buckets.set(label, []);
++    }
++    buckets.get(label).push({ record, index });
++  });
++  const labels = Array.from(buckets.keys()).sort().reverse();
++  return labels.map((label) => {
++    const entries = buckets.get(label).sort((left, right) => {
++      if (left.record.date !== right.record.date) {
++        return left.record.date < right.record.date ? 1 : -1;
++      }
++      return left.index - right.index;
++    });
++    return new MonthGroup(label, entries.map((entry) => entry.record));
++  });
++}
++
++module.exports = { MonthGroup, groupByMonth };
+diff --git a/utils/store.js b/utils/store.js
+index 025a5a1..df5629e 100644
+--- a/utils/store.js
++++ b/utils/store.js
+@@ -27,6 +27,11 @@ class AppStore {
+     return filterByTag(this.repository.all(), this._filterTag);
+   }
+ 
++  /** The size of the whole store, ignoring the tag filter. */
++  count() {
++    return this.repository.count;
++  }
++
+   add(record) {
+     return this.repository.add(record);
+   }

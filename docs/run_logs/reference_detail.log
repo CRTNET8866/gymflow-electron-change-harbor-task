@@ -1,0 +1,222 @@
+== node --test ==
+TAP version 13
+# Subtest: test\\helpers\\electron-mock.js
+ok 1 - test\\helpers\\electron-mock.js
+  ---
+  duration_ms: 95.1867
+  type: 'test'
+  ...
+# Subtest: the app registers the four IPC channels the renderer uses
+ok 2 - the app registers the four IPC channels the renderer uses
+  ---
+  duration_ms: 2.87
+  type: 'test'
+  ...
+# Subtest: gymflow:list returns the seven seeded records and the empty filter
+ok 3 - gymflow:list returns the seven seeded records and the empty filter
+  ---
+  duration_ms: 0.9393
+  type: 'test'
+  ...
+# Subtest: gymflow:add returns the new record with the next id
+ok 4 - gymflow:add returns the new record with the next id
+  ---
+  duration_ms: 0.4989
+  type: 'test'
+  ...
+# Subtest: gymflow:filter stores the tag and returns the filter
+ok 5 - gymflow:filter stores the tag and returns the filter
+  ---
+  duration_ms: 0.5946
+  type: 'test'
+  ...
+# Subtest: gymflow:undo returns the removed record
+ok 6 - gymflow:undo returns the removed record
+  ---
+  duration_ms: 0.6906
+  type: 'test'
+  ...
+# Subtest: the bridge maps every method to its IPC channel
+ok 7 - the bridge maps every method to its IPC channel
+  ---
+  duration_ms: 4.008
+  type: 'test'
+  ...
+# Subtest: the preload exposes one window.gymflow object with four methods
+ok 8 - the preload exposes one window.gymflow object with four methods
+  ---
+  duration_ms: 0.6631
+  type: 'test'
+  ...
+# Subtest: refresh paints one row per seeded record
+ok 9 - refresh paints one row per seeded record
+  ---
+  duration_ms: 1.706
+  type: 'test'
+  ...
+# Subtest: an empty repository paints the empty state
+ok 10 - an empty repository paints the empty state
+  ---
+  duration_ms: 0.2908
+  type: 'test'
+  ...
+# Subtest: setFilter reports the tag the main process stored
+ok 11 - setFilter reports the tag the main process stored
+  ---
+  duration_ms: 1.605
+  type: 'test'
+  ...
+# Subtest: the seed holds seven valid dated records in ascending order
+ok 12 - the seed holds seven valid dated records in ascending order
+  ---
+  duration_ms: 2.8825
+  type: 'test'
+  ...
+# Subtest: add assigns the next free id and trims its text fields
+ok 13 - add assigns the next free id and trims its text fields
+  ---
+  duration_ms: 0.5142
+  type: 'test'
+  ...
+# Subtest: add refuses a missing class name, an invalid date and a missing tag
+ok 14 - add refuses a missing class name, an invalid date and a missing tag
+  ---
+  duration_ms: 0.4899
+  type: 'test'
+  ...
+# Subtest: all returns a copy and lastAdded is the record added most recently
+ok 15 - all returns a copy and lastAdded is the record added most recently
+  ---
+  duration_ms: 0.2554
+  type: 'test'
+  ...
+# Subtest: countByTag counts the seed per tag and is empty for no records
+ok 16 - countByTag counts the seed per tag and is empty for no records
+  ---
+  duration_ms: 2.9094
+  type: 'test'
+  ...
+# Subtest: groupByMonth puts the newest month first and omits empty months
+ok 17 - groupByMonth puts the newest month first and omits empty months
+  ---
+  duration_ms: 3.171
+  type: 'test'
+  ...
+# Subtest: groupByMonth orders the records of a month newest date first
+ok 18 - groupByMonth orders the records of a month newest date first
+  ---
+  duration_ms: 0.8884
+  type: 'test'
+  ...
+# Subtest: groupByMonth orders months across a year boundary
+ok 19 - groupByMonth orders months across a year boundary
+  ---
+  duration_ms: 0.6885
+  type: 'test'
+  ...
+# Subtest: groupByMonth keeps the given order for records with the same date
+ok 20 - groupByMonth keeps the given order for records with the same date
+  ---
+  duration_ms: 0.5919
+  type: 'test'
+  ...
+# Subtest: groupByMonth keeps every record exactly once and does not change the input
+ok 21 - groupByMonth keeps every record exactly once and does not change the input
+  ---
+  duration_ms: 0.7653
+  type: 'test'
+  ...
+# Subtest: groupByMonth returns no groups for no records
+ok 22 - groupByMonth returns no groups for no records
+  ---
+  duration_ms: 0.5705
+  type: 'test'
+  ...
+# Subtest: MonthGroup.items is frozen and count reports its length
+ok 23 - MonthGroup.items is frozen and count reports its length
+  ---
+  duration_ms: 0.7801
+  type: 'test'
+  ...
+# Subtest: groupByMonth ignores the time of day and uses the calendar day
+ok 24 - groupByMonth ignores the time of day and uses the calendar day
+  ---
+  duration_ms: 0.543
+  type: 'test'
+  ...
+# Subtest: groupByMonth throws RangeError on an invalid date
+ok 25 - groupByMonth throws RangeError on an invalid date
+  ---
+  duration_ms: 1.4577
+  type: 'test'
+  ...
+# Subtest: a MonthGroup can be built directly with a label and items
+ok 26 - a MonthGroup can be built directly with a label and items
+  ---
+  duration_ms: 0.8102
+  type: 'test'
+  ...
+# Subtest: AppStore.count reports the whole store, not the filtered list
+ok 27 - AppStore.count reports the whole store, not the filtered list
+  ---
+  duration_ms: 0.4782
+  type: 'test'
+  ...
+# Subtest: AppStore.count follows add and undo
+ok 28 - AppStore.count follows add and undo
+  ---
+  duration_ms: 0.39
+  type: 'test'
+  ...
+# Subtest: gymflow:list and gymflow:filter return groups, showing and total
+ok 29 - gymflow:list and gymflow:filter return groups, showing and total
+  ---
+  duration_ms: 0.8066
+  type: 'test'
+  ...
+# Subtest: gymflow:list after add reports the new showing and total
+ok 30 - gymflow:list after add reports the new showing and total
+  ---
+  duration_ms: 0.2503
+  type: 'test'
+  ...
+# Subtest: the four IPC channels are still the only ones registered
+ok 31 - the four IPC channels are still the only ones registered
+  ---
+  duration_ms: 0.1396
+  type: 'test'
+  ...
+# Subtest: view() carries showing, storeTotal and the monthly groups
+ok 32 - view() carries showing, storeTotal and the monthly groups
+  ---
+  duration_ms: 0.6142
+  type: 'test'
+  ...
+# Subtest: the filter narrows showing but not storeTotal, and the groups follow
+ok 33 - the filter narrows showing but not storeTotal, and the groups follow
+  ---
+  duration_ms: 0.4634
+  type: 'test'
+  ...
+# Subtest: view() works over a bridge that returns only records and filterTag
+ok 34 - view() works over a bridge that returns only records and filterTag
+  ---
+  duration_ms: 0.2261
+  type: 'test'
+  ...
+# Subtest: the renderer groups follow an add and an undo
+ok 35 - the renderer groups follow an add and an undo
+  ---
+  duration_ms: 0.4927
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 251.9177
+test_rc=0 fails=0 baseline_ok=1
